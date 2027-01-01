@@ -1,5 +1,6 @@
 ; Installs Peekaboo for the current user. No administrator rights needed.
 Unicode true
+ManifestDPIAware true
 !include "MUI2.nsh"
 !define KEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\Peekaboo"
 Name "Peekaboo"

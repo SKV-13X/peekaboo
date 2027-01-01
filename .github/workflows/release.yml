@@ -1,0 +1,43 @@
+# Pushing a tag such as v1.4.0 builds the installer and publishes it as a release.
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  installer:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check that the tag and the version agree
+        run: |
+          $version = (Select-String -Path Cargo.toml -Pattern '^version = "(.+)"' | Select-Object -First 1).Matches[0].Groups[1].Value
+          if ("v$version" -ne $env:GITHUB_REF_NAME) { throw "Cargo.toml says $version, the tag says $env:GITHUB_REF_NAME." }
+
+      - name: Get NSIS if it isn't here
+        run: |
+          if (-not (Test-Path "${env:ProgramFiles(x86)}\NSIS\makensis.exe")) { choco install nsis -y --no-progress }
+
+      - name: Build the app and its installer
+        run: |
+          ./scripts/package.ps1
+          $setup = Get-Item "dist/Peekaboo-*-setup.exe"
+          Copy-Item $setup dist/Peekaboo-setup.exe
+
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $sum = (Get-FileHash dist/Peekaboo-setup.exe -Algorithm SHA256).Hash.ToLower()
+          $notes = (Get-Content docs/RELEASE.md -Raw) + "`nSHA-256 of ``Peekaboo-setup.exe``: ``$sum```n"
+          Set-Content notes.md $notes
+          gh release create $env:GITHUB_REF_NAME dist/Peekaboo-setup.exe --title "Peekaboo $($env:GITHUB_REF_NAME.TrimStart('v'))" --notes-file notes.md
+          if ($LASTEXITCODE) { throw 'The release was not made.' }

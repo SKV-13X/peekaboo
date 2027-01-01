@@ -7,13 +7,15 @@ Peekaboo puts a small island at the top of your Windows screen. It rests out of 
 happens, and opens when you point at it: music, meetings, timers, files, clipboard and more.
 </p>
 
+<p align="center"><a href="https://github.com/SKV-13X/peekaboo/releases/latest/download/Peekaboo-setup.exe"><b>Download Peekaboo for Windows</b></a></p>
+
 <p align="center">Windows 10 and 11 · Written in Rust · MIT licence</p>
 
 ![The island resting, peeking out with a song, and fully open](docs/images/states.png)
 
 ## Why it's light
 
-- **One program of about 1.5 MB.** No web engine and no runtime to install.
+- **One program of about 1.6 MB.** No web engine and no runtime to install.
 - **Almost nothing at rest.** It waits for Windows to say that something changed instead of checking over and over. With
   music paused it used about 0.02% of one processor core and 19 MB of memory on an Intel Core Ultra X7 laptop.
 - **Private.** No accounts, no ads and no usage counts. Your data stays on your PC.
@@ -47,8 +49,12 @@ happens, and opens when you point at it: music, meetings, timers, files, clipboa
 
 ## Install
 
-There is no ready-made download yet, so build it yourself. It takes a few minutes: see [Build](#build), then run
-`dist\Peekaboo.exe`.
+1. Download [Peekaboo-setup.exe](https://github.com/SKV-13X/peekaboo/releases/latest/download/Peekaboo-setup.exe).
+2. Open it. It needs no administrator rights and nothing else installed.
+3. Windows may say it protected your PC, because the app isn't code-signed yet. Click **More info**, then **Run anyway**.
+
+Peekaboo is for 64-bit Windows. It's made on Windows 11 and should work on Windows 10, but hasn't been tested there. To remove
+it, use Windows' **Settings › Apps**. Your settings and notes are kept. You can also [build it yourself](#build).
 
 ## Moving and resizing it
 
@@ -87,7 +93,7 @@ prun --say "Backup" "All files copied"
 ## For scripts
 
 Turn on **Settings › General › Let links post alerts, progress and notes**, then:
-(`peekaboo://` links work once the installer has set them up. [Build](#build) says how to make it.)
+(The installer sets up `peekaboo://` links.)
 
 ```powershell
 start "peekaboo://notify?title=Build%20finished&body=0%20errors"
